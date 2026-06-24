@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ads Dashboard — Mock</title>
+<style>
+  :root{
+    --teal:#1a7a96;--teal-dark:#15637a;
+    --green:#4e9a51;--green-soft:#5aa15c;
+    --red:#d8352a;--red-cell:#fbe4e2;--pos:#3a9b40;
+    --ink:#3d3d3d;--muted:#7a7a7a;--line:#e4e4e4;
+    --card:#ffffff;--bg:#f4f4f4;--chrome:#fafafa;
+    --google:#1a7a96;--meta:#0866c2;--ghost:#b8b8b8;
+    --rail:196px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Source Sans Pro",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:14px;-webkit-font-smoothing:antialiased;}
+  .chrome{display:flex;align-items:center;gap:14px;background:var(--chrome);border-bottom:1px solid var(--line);padding:8px 16px;font-size:13px;color:var(--muted);}
+  .chrome .logo{font-weight:700;color:var(--teal);font-size:17px;letter-spacing:.5px;}
+  .chrome .sheet-pill{border:1px solid var(--line);background:#fff;border-radius:3px;padding:5px 12px;color:var(--ink);min-width:120px;}
+  .chrome .crumbs b{color:var(--ink);}
+  .chrome .right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+  .mockflag{background:#fff3cd;border:1px solid #ffe69c;color:#8a6d00;border-radius:3px;padding:3px 9px;font-size:11px;font-weight:600;letter-spacing:.3px;}
+  .selbar{display:flex;gap:6px;align-items:stretch;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);}
+  .toolico{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:14px;padding-right:8px;border-right:1px solid var(--line);margin-right:6px;}
+  .chip{background:var(--green);color:#fff;border-radius:3px;padding:5px 24px 5px 10px;position:relative;min-width:120px;line-height:1.15;}
+  .chip .t{font-size:9px;text-transform:uppercase;letter-spacing:.6px;opacity:.85;}
+  .chip .v{font-size:13px;font-weight:600;}
+  .chip .x{position:absolute;right:7px;top:50%;transform:translateY(-50%);opacity:.8;font-size:13px;}
+  .filters{display:flex;gap:8px;padding:10px 16px;background:var(--bg);align-items:flex-end;flex-wrap:wrap;}
+  .lb{background:#fff;border:1px solid var(--line);border-radius:3px;padding:7px 10px 9px;min-width:134px;position:relative;}
+  .lb .lbl{font-size:12px;color:var(--ink);}
+  .lb .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--green-soft);border-radius:0 0 0 3px;}
+  .lb .car{position:absolute;right:8px;top:8px;color:var(--muted);font-size:10px;}
+  .daterange{background:#fff;border:1px solid var(--line);border-radius:3px;padding:9px 14px;color:var(--muted);min-width:170px;}
+  .rightrail{position:fixed;top:150px;right:14px;width:var(--rail);bottom:56px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;z-index:15;padding-bottom:6px;}
+  .railbtn{background:var(--teal);color:#fff;border:none;border-radius:3px;padding:15px 10px;font-weight:600;font-size:13px;cursor:pointer;width:100%;text-align:center;}
+  .railbtn:hover{background:var(--teal-dark);}
+  .railbtn.sm{padding:13px 10px;}
+  .raillabel{margin-top:4px;}
+  .raillabel .rl-t{font-weight:700;font-size:13px;color:var(--ink);}
+  .raillabel .rl-s{font-size:12px;color:var(--muted);}
+  .sheet-title{padding:10px 18px 0;font-size:26px;color:#b6b6b6;font-weight:600;padding-right:calc(var(--rail) + 30px);}
+  .note{font-size:11px;color:var(--muted);padding:4px 18px 0;font-style:italic;padding-right:calc(var(--rail) + 30px);}
+  .wrap{padding:14px 16px 70px;padding-right:calc(var(--rail) + 30px);}
+  .grid{display:grid;gap:10px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:3px;}
+  .pad{padding:14px 16px;}
+  .hero{grid-template-columns:repeat(5,1fr);}
+  .kpi{text-align:center;padding:18px 10px 16px;}
+  .kpi .k-label{font-size:15px;color:var(--ink);margin-bottom:6px;}
+  .kpi .k-val{font-size:36px;font-weight:300;color:var(--teal);line-height:1;}
+  .kpi .k-delta{font-size:12px;font-weight:600;margin-top:6px;}
+  .k-delta.up{color:var(--pos);}.k-delta.down{color:var(--red);}
+  .kpi .k-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+  h4.sub{margin:0;padding:11px 16px 0;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 16px;}
+  .seg .opt{padding:7px 16px;font-size:13px;color:var(--ink);cursor:pointer;background:#fff;border-right:1px solid var(--line);}
+  .seg .opt:last-child{border-right:none;}
+  .seg .opt.active{background:var(--green);color:#fff;font-weight:600;}
+  .seg .opt.disabled{color:var(--ghost);cursor:default;font-style:italic;}
+  .ctxhead{display:flex;align-items:center;justify-content:space-between;padding:11px 16px 0;flex-wrap:wrap;gap:8px;}
+  .ctxhead .lead{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  .matrix th,.matrix td{padding:10px 14px;border-bottom:1px solid #f0f0f0;text-align:right;}
+  .matrix th{background:#f7f7f7;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);}
+  .matrix th.metric,.matrix td.metric{text-align:left;color:var(--muted);font-weight:600;width:220px;}
+  .matrix td.metric{color:var(--ink);}
+  .matrix .plat{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end;}
+  .matrix .dot{width:11px;height:11px;border-radius:2px;display:inline-block;}
+  .matrix td.blend,.matrix th.blend{background:#f2f8fa;}
+  .matrix td.blend{font-weight:700;color:var(--teal);}
+  .matrix tr:hover td{background:#fafdff;}
+  .matrix tr:hover td.blend{background:#eaf4f7;}
+  .tbl th{background:#f7f7f7;color:var(--muted);font-weight:600;text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  .tbl th.l,.tbl td.l{text-align:left;}
+  .tbl td{padding:8px 12px;border-bottom:1px solid #f0f0f0;text-align:right;color:var(--ink);font-size:12.5px;}
+  .tbl tr:hover td{background:#fafdff;}
+  td.neg{color:var(--red);background:var(--red-cell);font-weight:600;}
+  .pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;color:#fff;}
+  .pill.g{background:var(--google);}.pill.m{background:var(--meta);}
+  .barrow{display:grid;grid-template-columns:190px 1fr 70px;align-items:center;gap:10px;padding:6px 16px;font-size:12px;}
+  .barrow .blab{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bartrack{background:#eee;border-radius:2px;height:16px;overflow:hidden;}
+  .barfill{height:100%;border-radius:2px;}
+  .barrow .bval{text-align:right;color:var(--ink);font-weight:600;}
+  .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);padding:6px 16px 0;}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+  svg{display:block;width:100%;height:auto;}
+  .funnel{display:flex;gap:6px;align-items:stretch;}
+  .fstep{flex:1;text-align:center;color:#fff;border-radius:3px;padding:14px 6px;}
+  .fstep .fv{font-size:24px;font-weight:300;}
+  .fstep .fl{font-size:11px;opacity:.92;margin-top:3px;}
+  .fstep .fr{font-size:10px;opacity:.85;margin-top:4px;}
+  .twocol{grid-template-columns:1fr 1fr;}
+  .metricrow{display:grid;grid-template-columns:1fr auto;padding:9px 16px;border-bottom:1px solid #f0f0f0;font-size:13px;}
+  .metricrow:last-child{border-bottom:none;}
+  .metricrow .m-lab{color:var(--muted);}.metricrow .m-val{font-weight:600;}
+  .tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:0 16px;z-index:20;box-shadow:0 -1px 4px rgba(0,0,0,.04);}
+  .tab{padding:13px 20px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;}
+  .tab:hover{color:var(--ink);}
+  .tab.active{color:var(--ink);font-weight:600;border-bottom-color:var(--green);}
+  .view{display:none;}.view.active{display:block;}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <span class="logo">Qlik</span>
+  <span class="sheet-pill">Sheet ▾</span>
+  <span class="crumbs">Marketing&nbsp;/&nbsp;<b>Ads Dashboard</b></span>
+  <span class="right"><span class="mockflag">MOCK · ILLUSTRATIVE DATA</span></span>
+</div>
+
+<div class="selbar">
+  <span class="toolico">▦&nbsp;&nbsp;◷&nbsp;&nbsp;⤢</span>
+  <span class="chip"><span class="t">Company</span><span class="v">Esperanza + Rhodes</span><span class="x">×</span></span>
+  <span class="chip"><span class="t">Platform</span><span class="v">All Platforms</span><span class="x">×</span></span>
+  <span class="chip"><span class="t">MasterDate.Year</span><span class="v">2026</span><span class="x">×</span></span>
+</div>
+
+<div class="filters">
+  <div class="lb"><span class="lbl">Company</span><span class="car">▸</span><span class="bar" style="width:50%"></span></div>
+  <div class="lb"><span class="lbl">Community / Division</span><span class="car">▸</span><span class="bar" style="width:28%"></span></div>
+  <div class="lb"><span class="lbl">Platform</span><span class="car">▸</span><span class="bar" style="width:100%"></span></div>
+  <div class="lb"><span class="lbl">Campaign Type</span><span class="car">▸</span></div>
+  <div class="lb"><span class="lbl">Channel</span><span class="car">▸</span></div>
+  <div class="lb"><span class="lbl">Campaign</span><span class="car">▸</span></div>
+  <div class="daterange">🗓 Select date range ▾</div>
+</div>
+
+<div class="rightrail">
+  <button class="railbtn">Reset Filters</button>
+  <div class="raillabel"><div class="rl-t">Toggle Future Months</div><div class="rl-s">Current Status: YTD</div></div>
+  <button class="railbtn">Show Future</button>
+  <button class="railbtn sm">Current Week</button>
+  <button class="railbtn sm">Prior Week</button>
+  <button class="railbtn sm">Current Month</button>
+  <button class="railbtn sm">Current Quarter</button>
+  <button class="railbtn sm">Current Year</button>
+</div>
+
+<!-- ============ OVERVIEW ============ -->
+<div class="view active" id="v-overview">
+  <div class="sheet-title">Ads Overview</div>
+  <div class="note">Headline KPIs combine all connected platforms across both companies. Deltas vs. same period prior year.</div>
+  <div class="wrap">
+
+    <div class="grid hero" style="margin-bottom:12px;">
+      <div class="card kpi"><div class="k-label">Total Ad Cost</div><div class="k-val">$600K</div><div class="k-delta up">▲ 8.3%</div><div class="k-sub">vs $554K PY</div></div>
+      <div class="card kpi"><div class="k-label">Impressions</div><div class="k-val">9.0M</div><div class="k-delta up">▲ 12.1%</div></div>
+      <div class="card kpi"><div class="k-label">Clicks</div><div class="k-val">199K</div><div class="k-delta up">▲ 5.4%</div><div class="k-sub">CTR 2.21%</div></div>
+      <div class="card kpi"><div class="k-label">Leads</div><div class="k-val">3,057</div><div class="k-delta up">▲ 9.7%</div></div>
+      <div class="card kpi"><div class="k-label">Cost / Lead</div><div class="k-val">$196</div><div class="k-delta down">▲ 1.4%</div><div class="k-sub">target ≤ $185</div></div>
+    </div>
+
+    <!-- PLATFORM COMPARISON MATRIX (per company) -->
+    <div class="card" style="margin-bottom:12px;">
+      <div class="ctxhead">
+        <span class="lead">Platform Comparison</span>
+        <div class="seg" id="companySeg">
+          <span class="opt active" data-co="esperanza">Esperanza Homes</span>
+          <span class="opt" data-co="rhodes">Rhodes Living</span>
+        </div>
+      </div>
+      <div class="note" style="padding-left:16px;padding-right:16px;">Columns are platforms, rows are metrics — scoped to the selected company.</div>
+      <table class="matrix" id="platMatrix" style="margin-top:6px;">
+        <thead><tr>
+          <th class="metric">Metric</th>
+          <th><span class="plat"><span class="dot" style="background:var(--google)"></span>Google Ads</span></th>
+          <th><span class="plat"><span class="dot" style="background:var(--meta)"></span>Meta</span></th>
+          <th class="blend">All Ads</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- cost trend -->
+    <div class="card" style="margin-bottom:12px;">
+      <h4 class="sub">Monthly Cost by Platform</h4>
+      <div class="legend"><span><i style="background:var(--google)"></i>Google</span><span><i style="background:var(--meta)"></i>Meta</span><span><i style="background:#c9a227"></i>Leads (right axis)</span></div>
+      <svg viewBox="0 0 720 230" preserveAspectRatio="xMidYMid meet">
+        <g stroke="#eee" stroke-width="1"><line x1="40" y1="30" x2="700" y2="30"/><line x1="40" y1="80" x2="700" y2="80"/><line x1="40" y1="130" x2="700" y2="130"/><line x1="40" y1="180" x2="700" y2="180"/></g>
+        <g fill="#999" font-size="10" text-anchor="end"><text x="36" y="34">$80k</text><text x="36" y="84">$60k</text><text x="36" y="134">$40k</text><text x="36" y="184">$20k</text></g>
+        <g fill="#999" font-size="10" text-anchor="middle"><text x="95" y="200">Jan</text><text x="195" y="200">Feb</text><text x="295" y="200">Mar</text><text x="395" y="200">Apr</text><text x="495" y="200">May</text><text x="595" y="200">Jun</text></g>
+        <polyline fill="none" stroke="var(--google)" stroke-width="2.5" points="95,85 195,75 295,55 395,65 495,50 595,70"/>
+        <g fill="var(--google)"><circle cx="95" cy="85" r="3.5"/><circle cx="195" cy="75" r="3.5"/><circle cx="295" cy="55" r="3.5"/><circle cx="395" cy="65" r="3.5"/><circle cx="495" cy="50" r="3.5"/><circle cx="595" cy="70" r="3.5"/></g>
+        <polyline fill="none" stroke="var(--meta)" stroke-width="2.5" points="95,135 195,130 295,125 395,132 495,130 595,137"/>
+        <g fill="var(--meta)"><circle cx="95" cy="135" r="3.5"/><circle cx="195" cy="130" r="3.5"/><circle cx="295" cy="125" r="3.5"/><circle cx="395" cy="132" r="3.5"/><circle cx="495" cy="130" r="3.5"/><circle cx="595" cy="137" r="3.5"/></g>
+        <polyline fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="5 4" points="95,42 195,36 295,22 395,32 495,18 595,34"/>
+      </svg>
+    </div>
+
+    <!-- funnel -->
+    <div class="card pad" style="margin-bottom:12px;">
+      <h4 class="sub" style="padding-left:0;">Paid Media Funnel → Sales</h4>
+      <div class="note" style="padding-left:0;padding-right:0;">Cost → Impressions → Clicks → Leads come from the ad platforms. Tours &amp; Sales join from the existing CRM funnel by campaign / community.</div>
+      <div class="funnel" style="margin-top:10px;">
+        <div class="fstep" style="background:#1a7a96;"><div class="fv">9.0M</div><div class="fl">Impressions</div></div>
+        <div class="fstep" style="background:#2a86a0;"><div class="fv">199K</div><div class="fl">Clicks</div><div class="fr">2.21% CTR</div></div>
+        <div class="fstep" style="background:#3a92ab;"><div class="fv">3,057</div><div class="fl">Leads</div><div class="fr">1.53% of clicks</div></div>
+        <div class="fstep" style="background:#5aa15c;"><div class="fv">553</div><div class="fl">Tours</div><div class="fr">18.1% of leads</div></div>
+        <div class="fstep" style="background:#4e9a51;"><div class="fv">101</div><div class="fl">Sales</div><div class="fr">$5,941 / sale</div></div>
+      </div>
+    </div>
+
+    <!-- cost by community -->
+    <div class="card">
+      <h4 class="sub">Cost by Community / Division (Top 8)</h4>
+      <div style="padding:6px 0 12px;">
+        <div class="barrow"><span class="blab">TX | 001 | McAllen | Cascada</span><div class="bartrack"><div class="barfill" style="width:92%;background:var(--google)"></div></div><span class="bval">$104K</span></div>
+        <div class="barrow"><span class="blab">TX | 000 | RGV | General Market</span><div class="bartrack"><div class="barfill" style="width:78%;background:var(--google)"></div></div><span class="bval">$88K</span></div>
+        <div class="barrow"><span class="blab">TX | 003 | Mission | Tres Lagos</span><div class="bartrack"><div class="barfill" style="width:61%;background:var(--meta)"></div></div><span class="bval">$69K</span></div>
+        <div class="barrow"><span class="blab">TX | 004 | Laredo | OMI</span><div class="bartrack"><div class="barfill" style="width:47%;background:var(--google)"></div></div><span class="bval">$53K</span></div>
+        <div class="barrow"><span class="blab">TX | 001 VT | McAllen</span><div class="bartrack"><div class="barfill" style="width:38%;background:var(--meta)"></div></div><span class="bval">$43K</span></div>
+        <div class="barrow"><span class="blab">TX | 003 | Mission | Rental</span><div class="bartrack"><div class="barfill" style="width:30%;background:var(--google)"></div></div><span class="bval">$34K</span></div>
+        <div class="barrow"><span class="blab">TX | 004 | Laredo | Villas</span><div class="bartrack"><div class="barfill" style="width:22%;background:var(--meta)"></div></div><span class="bval">$25K</span></div>
+        <div class="barrow"><span class="blab">TX | 001 | McAllen | Leads</span><div class="bartrack"><div class="barfill" style="width:16%;background:var(--google)"></div></div><span class="bval">$18K</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PLATFORM DETAIL ============ -->
+<div class="view" id="v-detail">
+  <div class="sheet-title">Platform Detail</div>
+  <div class="note">One reusable sheet for every platform. Pick a platform — the breakdowns reconfigure to that source. Adding a platform = adding a button, not a new sheet.</div>
+  <div class="wrap">
+    <div class="seg" id="platSeg" style="margin:0 0 12px;">
+      <span class="opt active" data-p="google">Google Ads</span>
+      <span class="opt" data-p="meta">Meta</span>
+      <span class="opt disabled">+ Add Platform</span>
+    </div>
+
+    <div id="p-google">
+      <div class="grid hero" style="margin-bottom:10px;">
+        <div class="card kpi"><div class="k-label">Cost</div><div class="k-val">$368K</div></div>
+        <div class="card kpi"><div class="k-label">Impressions</div><div class="k-val">4.7M</div></div>
+        <div class="card kpi"><div class="k-label">Clicks</div><div class="k-val">124K</div><div class="k-sub">CTR 2.61%</div></div>
+        <div class="card kpi"><div class="k-label">Conversions</div><div class="k-val">1,892</div></div>
+        <div class="card kpi"><div class="k-label">Cost / Conv.</div><div class="k-val">$194</div></div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <h4 class="sub">Cost by Campaign Type</h4>
+        <div style="padding:6px 0 12px;">
+          <div class="barrow"><span class="blab">Search</span><div class="bartrack"><div class="barfill" style="width:88%;background:var(--google)"></div></div><span class="bval">$180K</span></div>
+          <div class="barrow"><span class="blab">Performance Max</span><div class="bartrack"><div class="barfill" style="width:64%;background:var(--google)"></div></div><span class="bval">$131K</span></div>
+          <div class="barrow"><span class="blab">Display</span><div class="bartrack"><div class="barfill" style="width:21%;background:var(--google)"></div></div><span class="bval">$38K</span></div>
+          <div class="barrow"><span class="blab">Video (YouTube)</span><div class="bartrack"><div class="barfill" style="width:11%;background:var(--google)"></div></div><span class="bval">$19K</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 class="sub">Top Search Terms / Keywords</h4>
+        <table class="tbl"><thead><tr><th class="l">Search term</th><th>Impr.</th><th>Clicks</th><th>CTR</th><th>Avg CPC</th><th>Cost</th><th>Conv.</th><th>CPL</th></tr></thead>
+        <tbody>
+          <tr><td class="l">new homes mcallen tx</td><td>89,100</td><td>3,343</td><td>3.75%</td><td>$2.41</td><td>$8,058</td><td>46</td><td>$173</td></tr>
+          <tr><td class="l">homes for sale rgv</td><td>69,100</td><td>2,410</td><td>3.49%</td><td>$2.66</td><td>$6,410</td><td>34</td><td>$187</td></tr>
+          <tr><td class="l">tres lagos homes</td><td>29,700</td><td>1,510</td><td>5.08%</td><td>$1.98</td><td>$2,990</td><td>28</td><td>$107</td></tr>
+          <tr><td class="l">laredo new construction</td><td>26,600</td><td>890</td><td>3.35%</td><td>$3.12</td><td>$2,778</td><td>16</td><td>$174</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div id="p-meta" style="display:none;">
+      <div class="grid hero" style="margin-bottom:10px;">
+        <div class="card kpi"><div class="k-label">Cost</div><div class="k-val">$232K</div></div>
+        <div class="card kpi"><div class="k-label">Reach</div><div class="k-val">1.6M</div><div class="k-sub">Freq. 2.6</div></div>
+        <div class="card kpi"><div class="k-label">Link Clicks</div><div class="k-val">75K</div><div class="k-sub">CTR 1.77%</div></div>
+        <div class="card kpi"><div class="k-label">Leads</div><div class="k-val">1,165</div></div>
+        <div class="card kpi"><div class="k-label">Cost / Lead</div><div class="k-val">$199</div></div>
+      </div>
+      <div class="grid twocol" style="margin-bottom:12px;">
+        <div class="card">
+          <h4 class="sub">Cost by Placement</h4>
+          <div style="padding:6px 0 12px;">
+            <div class="barrow"><span class="blab">Facebook Feed</span><div class="bartrack"><div class="barfill" style="width:80%;background:var(--meta)"></div></div><span class="bval">$93K</span></div>
+            <div class="barrow"><span class="blab">Instagram Feed</span><div class="bartrack"><div class="barfill" style="width:62%;background:var(--meta)"></div></div><span class="bval">$72K</span></div>
+            <div class="barrow"><span class="blab">Instagram Reels</span><div class="bartrack"><div class="barfill" style="width:34%;background:var(--meta)"></div></div><span class="bval">$40K</span></div>
+            <div class="barrow"><span class="blab">Audience Network</span><div class="bartrack"><div class="barfill" style="width:24%;background:var(--meta)"></div></div><span class="bval">$28K</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4 class="sub">Leads by Action Type</h4>
+          <div class="metricrow"><span class="m-lab">lead (on-Meta forms)</span><span class="m-val">719</span></div>
+          <div class="metricrow"><span class="m-lab">fb_pixel_lead (offsite)</span><span class="m-val">301</span></div>
+          <div class="metricrow"><span class="m-lab">messaging_conversation_started</span><span class="m-val">104</span></div>
+          <div class="metricrow"><span class="m-lab">landing_page_view</span><span class="m-val">42</span></div>
+          <div class="metricrow"><span class="m-lab">Attribution window</span><span class="m-val">7-day click / 1-day view</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 class="sub">Leads by Age &amp; Gender</h4>
+        <table class="tbl"><thead><tr><th class="l">Age</th><th>Female</th><th>Male</th><th>Total leads</th><th>Cost</th><th>CPL</th></tr></thead>
+        <tbody>
+          <tr><td class="l">25–34</td><td>151</td><td>130</td><td>281</td><td>$50K</td><td>$179</td></tr>
+          <tr><td class="l">35–44</td><td>188</td><td>146</td><td>333</td><td>$64K</td><td>$192</td></tr>
+          <tr><td class="l">45–54</td><td>133</td><td>113</td><td>245</td><td>$52K</td><td>$213</td></tr>
+          <tr><td class="l">55+</td><td>165</td><td>141</td><td>306</td><td>$66K</td><td>$215</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CAMPAIGNS ============ -->
+<div class="view" id="v-campaigns">
+  <div class="sheet-title">Campaign Detail</div>
+  <div class="note">Unified campaign table across all platforms. The Platform column is a dimension, not a separate report — so new sources append automatically.</div>
+  <div class="wrap">
+    <div class="card">
+      <table class="tbl"><thead><tr>
+        <th class="l">Campaign</th><th class="l">Platform</th><th class="l">Community</th>
+        <th>Cost</th><th>Impr.</th><th>Clicks</th><th>CTR</th><th>CPC</th><th>Leads</th><th>CPL</th><th>ROAS</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="l">EH | Search | RGV New Homes</td><td class="l"><span class="pill g">Google</span></td><td class="l">RGV General</td><td>$47,600</td><td>0.69M</td><td>19,900</td><td>2.90%</td><td>$2.39</td><td>248</td><td>$192</td><td>3.4×</td></tr>
+        <tr><td class="l">EH | PMax | Cascada</td><td class="l"><span class="pill g">Google</span></td><td class="l">McAllen Cascada</td><td>$54,500</td><td>1.02M</td><td>18,800</td><td>1.85%</td><td>$2.89</td><td>217</td><td class="neg">$251</td><td>2.6×</td></tr>
+        <tr><td class="l">EH | Meta Lead | Tres Lagos</td><td class="l"><span class="pill m">Meta</span></td><td class="l">Mission Tres Lagos</td><td>$41,700</td><td>1.84M</td><td>30,200</td><td>1.64%</td><td>$1.38</td><td>292</td><td>$143</td><td>4.1×</td></tr>
+        <tr><td class="l">RL | Search | Rentals Mission</td><td class="l"><span class="pill g">Google</span></td><td class="l">Mission Rental</td><td>$26,300</td><td>0.44M</td><td>10,700</td><td>2.43%</td><td>$2.46</td><td>175</td><td>$150</td><td>3.0×</td></tr>
+        <tr><td class="l">RL | Meta Traffic | Laredo Villas</td><td class="l"><span class="pill m">Meta</span></td><td class="l">Laredo Villas</td><td>$23,700</td><td>1.06M</td><td>16,800</td><td>1.58%</td><td>$1.41</td><td>140</td><td>$169</td><td>2.8×</td></tr>
+        <tr><td class="l">EH | Display | Remarketing</td><td class="l"><span class="pill g">Google</span></td><td class="l">RGV General</td><td>$20,200</td><td>2.23M</td><td>8,900</td><td>0.40%</td><td>$2.28</td><td>46</td><td class="neg">$434</td><td>1.4×</td></tr>
+        <tr><td class="l">EH | Meta Lead | OMI Laredo</td><td class="l"><span class="pill m">Meta</span></td><td class="l">Laredo OMI</td><td>$19,100</td><td>0.82M</td><td>13,000</td><td>1.58%</td><td>$1.46</td><td>117</td><td>$163</td><td>3.2×</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GEO ============ -->
+<div class="view" id="v-geo">
+  <div class="sheet-title">Geo &amp; Device</div>
+  <div class="note">Geo + device dimensions are shared across platforms, so this sheet works for any source that reports them.</div>
+  <div class="wrap">
+    <div class="grid twocol" style="margin-bottom:12px;">
+      <div class="card pad" style="min-height:240px;display:flex;align-items:center;justify-content:center;color:var(--muted);">🗺 &nbsp;Geo heatmap by region / DMA (Qlik map object)</div>
+      <div class="card">
+        <h4 class="sub">Cost &amp; CPL by Device</h4>
+        <table class="tbl"><thead><tr><th class="l">Device</th><th>Cost</th><th>Clicks</th><th>Leads</th><th>CPL</th></tr></thead>
+        <tbody>
+          <tr><td class="l">Mobile</td><td>$408K</td><td>146K</td><td>2,172</td><td>$188</td></tr>
+          <tr><td class="l">Desktop</td><td>$151K</td><td>41K</td><td>678</td><td>$222</td></tr>
+          <tr><td class="l">Tablet</td><td>$28K</td><td>9K</td><td>151</td><td>$186</td></tr>
+          <tr><td class="l">Connected TV</td><td>$14K</td><td>4K</td><td>56</td><td>$250</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <h4 class="sub">Top Regions by Leads</h4>
+      <div style="padding:6px 0 12px;">
+        <div class="barrow"><span class="blab">McAllen–Edinburg–Mission</span><div class="bartrack"><div class="barfill" style="width:90%;background:var(--green)"></div></div><span class="bval">1,036</span></div>
+        <div class="barrow"><span class="blab">Laredo</span><div class="bartrack"><div class="barfill" style="width:58%;background:var(--green)"></div></div><span class="bval">668</span></div>
+        <div class="barrow"><span class="blab">Brownsville–Harlingen</span><div class="bartrack"><div class="barfill" style="width:41%;background:var(--green)"></div></div><span class="bval">474</span></div>
+        <div class="barrow"><span class="blab">San Antonio</span><div class="bartrack"><div class="barfill" style="width:24%;background:var(--green)"></div></div><span class="bval">271</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ROI ============ -->
+<div class="view" id="v-roi">
+  <div class="sheet-title">Efficiency &amp; ROI</div>
+  <div class="note">Joins ad cost to the existing CRM funnel (Leads → Tours → Sales) by campaign / community to show true cost per stage.</div>
+  <div class="wrap">
+    <div class="grid hero" style="margin-bottom:10px;">
+      <div class="card kpi"><div class="k-label">Cost / Lead</div><div class="k-val">$196</div><div class="k-sub">target ≤ $185</div></div>
+      <div class="card kpi"><div class="k-label">Cost / Tour</div><div class="k-val">$1,085</div></div>
+      <div class="card kpi"><div class="k-label">Cost / Sale</div><div class="k-val">$5,941</div></div>
+      <div class="card kpi"><div class="k-label">Lead → Sale</div><div class="k-val">3.3%</div></div>
+      <div class="card kpi"><div class="k-label">All Ads ROAS</div><div class="k-val">3.0×</div><div class="k-delta up">▲ 0.2×</div></div>
+    </div>
+    <div class="card pad">
+      <h4 class="sub" style="padding-left:0;">Cost per Stage by Platform</h4>
+      <table class="tbl" style="margin-top:8px;"><thead><tr><th class="l">Platform</th><th>Cost</th><th>Leads</th><th>CPL</th><th>Tours</th><th>Cost/Tour</th><th>Sales</th><th>Cost/Sale</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><span class="pill g">Google</span></td><td>$368K</td><td>1,892</td><td>$194</td><td>359</td><td>$1,025</td><td>67</td><td>$5,493</td></tr>
+        <tr><td class="l"><span class="pill m">Meta</span></td><td>$232K</td><td>1,165</td><td>$199</td><td>194</td><td>$1,196</td><td>34</td><td>$6,824</td></tr>
+        <tr><td class="l"><b>All Ads</b></td><td><b>$600K</b></td><td><b>3,057</b></td><td><b>$196</b></td><td><b>553</b></td><td><b>$1,085</b></td><td><b>101</b></td><td><b>$5,941</b></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-v="overview">Overview</div>
+  <div class="tab" data-v="detail">Platform Detail</div>
+  <div class="tab" data-v="campaigns">Campaigns</div>
+  <div class="tab" data-v="geo">Geo &amp; Device</div>
+  <div class="tab" data-v="roi">Efficiency &amp; ROI</div>
+</div>
+
+<script>
+  var MATRIX = {
+    esperanza: { rows:[
+      ["Cost","$296K","$174K","$470K"],
+      ["Impressions","3.8M","3.2M","7.0M"],
+      ["Reach","—","1.3M","1.3M"],
+      ["Clicks","101K","57K","158K"],
+      ["CTR","2.63%","1.79%","2.25%"],
+      ["Avg. CPC","$2.94","$3.05","$2.98"],
+      ["CPM","$7.75","$5.45","$6.70"],
+      ["Leads","1,539","874","2,413"],
+      ["Cost / Lead","$192","$199","$195"],
+      ["Conv. Value","$0.94M","$0.63M","$1.57M"],
+      ["ROAS","3.2×","3.6×","3.3×"]
+    ]},
+    rhodes: { rows:[
+      ["Cost","$72K","$58K","$130K"],
+      ["Impressions","0.9M","1.1M","2.0M"],
+      ["Reach","—","0.4M","0.4M"],
+      ["Clicks","23K","18K","41K"],
+      ["CTR","2.53%","1.73%","2.10%"],
+      ["Avg. CPC","$3.08","$3.16","$3.12"],
+      ["CPM","$7.79","$5.45","$6.54"],
+      ["Leads","353","291","644"],
+      ["Cost / Lead","$203","$199","$201"],
+      ["Conv. Value","$0.20M","$0.16M","$0.36M"],
+      ["ROAS","2.8×","2.8×","2.8×"]
+    ]}
+  };
+  function renderMatrix(co){
+    var rows = MATRIX[co].rows, html="";
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      html += "<tr><td class='metric'>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td class='blend'>"+r[3]+"</td></tr>";
+    }
+    document.querySelector("#platMatrix tbody").innerHTML = html;
+  }
+  renderMatrix("esperanza");
+  document.querySelectorAll("#companySeg .opt").forEach(function(o){
+    o.addEventListener("click",function(){
+      document.querySelectorAll("#companySeg .opt").forEach(function(x){x.classList.remove("active");});
+      o.classList.add("active");
+      renderMatrix(o.dataset.co);
+    });
+  });
+  document.querySelectorAll("#platSeg .opt").forEach(function(o){
+    if(o.classList.contains("disabled")) return;
+    o.addEventListener("click",function(){
+      document.querySelectorAll("#platSeg .opt").forEach(function(x){x.classList.remove("active");});
+      o.classList.add("active");
+      document.getElementById("p-google").style.display = o.dataset.p==="google"?"block":"none";
+      document.getElementById("p-meta").style.display   = o.dataset.p==="meta"?"block":"none";
+    });
+  });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+      document.querySelectorAll('.view').forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      document.getElementById('v-'+t.dataset.v).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
