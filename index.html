@@ -17,8 +17,10 @@
     --teal:#15616D;
     --teal-deep:#0C4753;
     --teal-wash:#E4EEEF;
-    --row2:#8A5A3B;
-    --row2-wash:#F3E9E1;
+    --todate:#8A5A3B;
+    --todate-wash:#F3E9E1;
+    --ref:#5B6B8C;
+    --ref-wash:#E7EAF1;
     --good:#8FCBA8;
     --good-ink:#1F5B3C;
     --warn:#F0CE86;
@@ -95,25 +97,36 @@
     background:var(--card); border:1px solid var(--hairline); border-radius:var(--radius);
     padding:18px 20px; margin-bottom:22px;
   }
-  .selector-section > h2{
-    font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; margin:0 0 14px;
+  .selector-header{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:12px; flex-wrap:wrap;
+  }
+  .selector-header h2{
+    font-family:'Manrope',sans-serif; font-size:13px; font-weight:700; margin:0;
     text-transform:uppercase; letter-spacing:.06em; color:var(--muted);
   }
+  .ref-toggle{
+    font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:var(--ref);
+    background:var(--ref-wash); border:1px solid var(--ref); border-radius:7px;
+    padding:6px 12px; cursor:pointer; transition:background .15s ease, color .15s ease;
+  }
+  .ref-toggle:hover{ background:var(--ref); color:#fff; }
+  .ref-toggle:focus-visible{ outline:2px solid var(--ref); outline-offset:2px; }
   .selector-row{
     display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 0;
   }
   .selector-row + .selector-row{ border-top:1px solid var(--hairline); }
+  .selector-row[hidden]{ display:none; }
   .selector-row .row-swatch{
     width:10px; height:10px; border-radius:3px; flex:none;
   }
-  .row1 .row-swatch{ background:var(--teal); }
-  .row2 .row-swatch{ background:var(--row2); }
+  .row-reference .row-swatch{ background:var(--ref); }
+  .row-fullspan .row-swatch{ background:var(--teal); }
   .selector-row .row-name{
     font-family:'Manrope',sans-serif; font-weight:800; font-size:12px; width:92px; flex:none;
     letter-spacing:.04em;
   }
-  .row2 .row-name{ color:var(--row2); }
-  .row1 .row-name{ color:var(--teal); }
+  .row-reference .row-name{ color:var(--ref); }
+  .row-fullspan .row-name{ color:var(--teal); }
   .segmented{
     display:inline-flex; background:var(--bg); border-radius:8px; padding:3px; gap:2px;
   }
@@ -124,9 +137,16 @@
   }
   .segmented button:hover{ color:var(--ink); }
   .segmented button:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
-  .row1 .segmented button.active{ background:var(--teal); color:#fff; }
-  .row2 .segmented button.active{ background:var(--row2); color:#fff; }
+  .row-reference .segmented button.active{ background:var(--ref); color:#fff; }
+  .row-fullspan .segmented button.active{ background:var(--teal); color:#fff; }
   .row-sublabel{ font-size:11.5px; color:var(--muted); font-style:italic; }
+
+  /* ---- span definitions ---- */
+  .span-definitions{
+    display:flex; gap:24px; flex-wrap:wrap; font-size:11.5px; color:var(--muted);
+    margin-bottom:12px; padding:0 4px;
+  }
+  .span-definitions b{ color:var(--ink); }
 
   /* ---- data grid ---- */
   .grid-scroll{ overflow-x:auto; margin-bottom:26px; }
@@ -155,25 +175,27 @@
   .role-badge{
     font-family:'Inter',sans-serif; font-weight:600; font-size:9px; text-transform:uppercase;
     letter-spacing:.03em; color:var(--muted); background:var(--bg); border-radius:4px;
-    padding:2px 5px; vertical-align:middle;
+    padding:2px 5px; vertical-align:middle; cursor:help;
   }
-  .g-row.target2 .role-badge{ color:var(--row2); background:var(--row2-wash); }
-  .g-row.target1 .role-badge{ color:var(--teal); background:var(--teal-wash); }
+  .g-row.reference .role-badge{ color:var(--ref); background:var(--ref-wash); }
+  .g-row.fullspan .role-badge{ color:var(--teal); background:var(--teal-wash); }
+  .g-row.todate .role-badge{ color:var(--todate); background:var(--todate-wash); }
   .g-row .cell{
     display:flex; align-items:center; justify-content:center; padding:10px 4px;
     border-bottom:1px solid var(--hairline); border-left:1px solid var(--hairline);
     font-family:'JetBrains Mono',monospace; font-size:13.5px; font-weight:600;
   }
-  .g-row.target1 .rowlabel{ border-left:3px solid var(--teal); }
-  .g-row.target2 .rowlabel{ border-left:3px solid var(--row2); }
+  .g-row.reference .rowlabel{ border-left:3px solid var(--ref); }
+  .g-row.fullspan .rowlabel{ border-left:3px solid var(--teal); }
+  .g-row.todate .rowlabel{ border-left:3px solid var(--todate); }
   .g-row.actual .rowlabel{ border-left:3px solid var(--ink); }
   .g-row.actual .cell{ background:#FAFBFB; font-weight:700; }
   .g-row.ptg .rowlabel{ font-weight:600; font-size:11.5px; color:var(--muted); }
   .g-row.ptg .cell{ font-size:12.5px; font-weight:700; }
-  .g-row.ptg .cell.neutral{ color:var(--muted); font-weight:500; background:transparent; }
   .g-row.ptg .cell.good{ background:var(--good); color:var(--good-ink); }
   .g-row.ptg .cell.warn{ background:var(--warn); color:var(--warn-ink); }
   .g-row.ptg .cell.bad{ background:var(--bad); color:var(--bad-ink); }
+  .g-row[hidden]{ display:none; }
   .g-row:last-child .cell, .g-row:last-child .rowlabel{ border-bottom:none; }
 
   /* ---- legend ---- */
@@ -210,7 +232,8 @@
     font-family:'Manrope',sans-serif; font-size:14px; font-weight:700; margin:0 0 14px;
   }
   .panel-sub{ font-family:'Inter',sans-serif; font-size:11.5px; font-weight:400; color:var(--muted); }
-  .panel-sub b{ color:var(--teal-deep); font-weight:700; }
+  .panel-sub b{ color:var(--todate); font-weight:700; }
+  .panel-sub b.fs{ color:var(--teal); }
 
   /* ---- division table ---- */
   table.divtable, table.ratiotable{
@@ -281,7 +304,7 @@
     <h1>Marketing Dashboard — Overview</h1>
     <span class="proj-tag">D_342 · redesign concept</span>
   </div>
-  <p class="concept-note">Interactive mockup of the four-target selection logic. <b>REFERENCE</b> (Row 1) and <b>TARGET</b> (Row 2) each pick independently from Performa / Business Plan / Goal (Quarterly) / Waterfall (Forecast) — defaults are <b>Business Plan</b> for Reference and <b>Goal</b> for Target, matching current behavior. <b>TARGET is the operative row</b>: it's the one paired against Actual for PTG variance and the headline KPIs. REFERENCE stays on screen purely for side-by-side comparison. All other cuts, filters, and tables below are unchanged.</p>
+  <p class="concept-note">Interactive mockup of the four-target selection logic. One <b>TARGET</b> selector picks a target type (Proforma / Business Plan / Goal / Waterfall) and drives both rows shown in the table below: <b>Full Span</b> (that type's annual figure) and <b>To-Date</b> (that type's figure prorated through the current period). To-Date is the one paired against Actual for PTG variance, the ratio tables, and the bar charts; Full Span drives the Website Users goal line. Default is <b>Business Plan</b>. An optional <b>REFERENCE</b> row can be added above for a third side-by-side comparison — it never drives any calculation. All other cuts and filters below are unchanged.</p>
 
   <div class="filterbar">
     <span>Company</span><span>Development</span><span>Cohort Quarter</span>
@@ -290,14 +313,14 @@
 
   <div class="kpi-strip">
     <div class="kpi-card">
-      <div class="label">Sales Annual Goal</div>
-      <div class="value" id="kpiAnnualGoal">—</div>
-      <span class="tag" id="kpiAnnualGoalTag">Target (Row 2)</span>
+      <div class="label">Sales Target</div>
+      <div class="value" id="kpiFullSpanSales">—</div>
+      <span class="tag" id="kpiFullSpanSalesTag">Full Span: Business Plan</span>
     </div>
     <div class="kpi-card">
-      <div class="label">Sales Goal YTD</div>
-      <div class="value" id="kpiGoalYTD">—</div>
-      <span class="tag" id="kpiGoalYTDTag">Target (Row 2)</span>
+      <div class="label">Sales Target TD</div>
+      <div class="value" id="kpiToDateSales">—</div>
+      <span class="tag" id="kpiToDateSalesTag">To-Date: Goal (Quarterly)</span>
     </div>
     <div class="kpi-card">
       <div class="label">Gross Sales (Actual)</div>
@@ -307,39 +330,49 @@
     <div class="kpi-card variance" id="kpiVarianceCard">
       <div class="label">PTG Variance</div>
       <div class="value" id="kpiVariance">—</div>
-      <span class="tag">Actual vs Target</span>
+      <span class="tag">Actual vs To-Date</span>
     </div>
     <div class="kpi-card percent">
       <div class="label">PTG Percent</div>
       <div class="value" id="kpiPercent">—</div>
-      <span class="tag">Actual vs Target</span>
+      <span class="tag">Actual vs To-Date</span>
     </div>
   </div>
 
   <div class="selector-section">
-    <h2>Compare actuals against</h2>
-    <div class="selector-row row1">
+    <div class="selector-header">
+      <h2>Select Target</h2>
+      <button class="ref-toggle" id="refToggleBtn" type="button">+ Add Reference</button>
+    </div>
+
+    <div class="selector-row row-reference" id="referenceSelectorRow" hidden>
       <div class="row-swatch"></div>
       <div class="row-name">REFERENCE</div>
-      <div class="segmented" data-row="1">
-        <button data-target="performa">Performa</button>
+      <div class="segmented" data-row="reference">
+        <button data-target="proforma">Proforma</button>
         <button data-target="businessPlan" class="active">Business Plan</button>
         <button data-target="goal">Goal (Quarterly)</button>
         <button data-target="waterfall">Waterfall (Forecast)</button>
       </div>
-      <span class="row-sublabel" id="row1Sublabel"></span>
+      <span class="row-sublabel" id="referenceSublabel"></span>
     </div>
-    <div class="selector-row row2">
+
+    <div class="selector-row row-fullspan">
       <div class="row-swatch"></div>
       <div class="row-name">TARGET</div>
-      <div class="segmented" data-row="2">
-        <button data-target="performa">Performa</button>
+      <div class="segmented" data-row="target">
+        <button data-target="proforma">Proforma</button>
         <button data-target="businessPlan">Business Plan</button>
         <button data-target="goal" class="active">Goal (Quarterly)</button>
         <button data-target="waterfall">Waterfall (Forecast)</button>
       </div>
-      <span class="row-sublabel" id="row2Sublabel"></span>
+      <span class="row-sublabel" id="targetSublabel"></span>
     </div>
+  </div>
+
+  <div class="span-definitions">
+    <span><b>Full Span</b> — from the beginning to the end of the selected time range (defaults to the full year).</span>
+    <span><b>To-Date</b> — from the beginning of the time range through today, or through the end of the range if it has already elapsed (defaults to today).</span>
   </div>
 
   <div class="grid-scroll">
@@ -357,10 +390,11 @@
         <div>Leads</div><div>Tours</div>
       </div>
 
-      <div class="g-row target1" id="rowTarget1"></div>
-      <div class="g-row target2" id="rowTarget2"></div>
+      <div class="g-row reference" id="rowReference" hidden></div>
+      <div class="g-row fullspan" id="rowFullSpan"></div>
+      <div class="g-row todate" id="rowToDate"></div>
       <div class="g-row actual" id="rowActual"></div>
-      <div class="g-row ptg" id="rowPtg2"></div>
+      <div class="g-row ptg" id="rowPtg"></div>
     </div>
   </div>
 
@@ -377,21 +411,21 @@
   </div>
 
   <div class="panel">
-    <h2 class="panel-title">Summary <span class="panel-sub">— PTG columns recalculate against <b id="targetNameTag1">Goal (Quarterly)</b></span></h2>
+    <h2 class="panel-title">Summary <span class="panel-sub">— PTG columns recalculate against To-Date: <b id="targetNameTag1">Goal (Quarterly)</b></span></h2>
     <div class="grid-scroll">
       <table class="divtable" id="divisionTable"></table>
     </div>
   </div>
 
   <div class="panel">
-    <h2 class="panel-title">Conversion Ratios <span class="panel-sub">— Goals column recalculates against <b id="targetNameTag2">Goal (Quarterly)</b></span></h2>
+    <h2 class="panel-title">Conversion Ratios <span class="panel-sub">— Goals column recalculates against To-Date: <b id="targetNameTag2">Goal (Quarterly)</b></span></h2>
     <div class="grid-scroll">
       <table class="ratiotable" id="ratioTable"></table>
     </div>
   </div>
 
   <div class="panel">
-    <h2 class="panel-title">Actual vs Goal <span class="panel-sub">— bars show Actual minus <b id="targetNameTag3">Goal (Quarterly)</b>, in points</span></h2>
+    <h2 class="panel-title">Actual vs Goal <span class="panel-sub">— bars show Actual minus To-Date: <b id="targetNameTag3">Goal (Quarterly)</b>, in points</span></h2>
     <div class="bar-charts">
       <div class="bar-panel">
         <h3>Total</h3>
@@ -413,7 +447,7 @@
   </div>
 
   <div class="panel">
-    <h2 class="panel-title">Website Users <span class="panel-sub">— Goal line recalculates against <b id="targetNameTag4">Goal (Quarterly)</b></span></h2>
+    <h2 class="panel-title">Website Users <span class="panel-sub">— Goal line recalculates against Full Span: <b class="fs" id="targetNameTag4">Business Plan</b></span></h2>
     <div class="chart-tabs">
       <span class="active">Website Users</span><span>Leads</span><span>Tours</span><span>Gross Sales</span>
     </div>
@@ -421,7 +455,7 @@
     <div class="legend" style="padding-top:2px;">
       <span class="legend-item"><i class="dot" style="background:var(--teal)"></i>2026 Actual</span>
       <span class="legend-item"><i class="dot" style="background:#B9C4C7"></i>2025 Actual</span>
-      <span class="legend-item"><i class="dot" style="background:var(--row2)"></i>Goal (selected Target)</span>
+      <span class="legend-item"><i class="dot" style="background:var(--teal)"></i>Goal (Full Span)</span>
     </div>
   </div>
 
@@ -432,19 +466,33 @@
 </div>
 
 <script>
+// Each target type carries two figure sets:
+//  - fullSpan: the annual/whole-period figure for that target type
+//  - toDate:   that same target type prorated to the current point in the year
+// Business Plan's fullSpan and Goal (Quarterly)'s toDate are the two real rows
+// pulled from the live sheet; every other cell is derived (~50.4% proration,
+// matching the real BP-fullSpan-to-Goal-toDate ratio) for illustration.
 const targets = {
-  performa:     { label:"Performa",            sub:"BHAG baseline · set once, never recalculated",
-                  annualGoal:1111, goalYTD:590,
-                  m:[810316,4051,1954,608,2703,1834,502,6755,3787] },
-  businessPlan: { label:"Business Plan",       sub:"95% of Performa · fixed at start of year",
-                  annualGoal:1055, goalYTD:560,
-                  m:[769800,3849,1856,578,2568,1742,477,6417,3598] },
-  goal:         { label:"Goal (Quarterly)",    sub:"Recalculated quarterly from waterfall BoQ + ratios",
-                  annualGoal:1078, goalYTD:572,
-                  m:[387871,1939,1023,306,1434,930,254,3374,1954] },
-  waterfall:    { label:"Waterfall (Forecast)",sub:"Recalculated monthly from latest waterfall + ratios",
-                  annualGoal:1096, goalYTD:584,
-                  m:[402500,2010,1061,318,1489,965,264,3499,2026] }
+  proforma: {
+    label:"Proforma", sub:"BHAG baseline · set once, never recalculated",
+    fullSpan:{ annualGoal:1111, m:[810316,4051,1954,608,2703,1834,502,6755,3787] },
+    toDate:  { annualGoal:588,  m:[408275,2041,984,306,1362,924,253,3403,1908] }
+  },
+  businessPlan: {
+    label:"Business Plan", sub:"95% of Proforma · fixed at start of year",
+    fullSpan:{ annualGoal:1055, m:[769800,3849,1856,578,2568,1742,477,6417,3598] },
+    toDate:  { annualGoal:560,  m:[387847,1939,935,291,1294,877,240,3232,1813] }
+  },
+  goal: {
+    label:"Goal (Quarterly)", sub:"Recalculated quarterly from waterfall BoQ + ratios",
+    fullSpan:{ annualGoal:1136, m:[770003,3850,2031,608,2847,1846,504,6698,3879] },
+    toDate:  { annualGoal:572,  m:[387871,1939,1023,306,1434,930,254,3374,1954] }
+  },
+  waterfall: {
+    label:"Waterfall (Forecast)", sub:"Recalculated monthly from latest waterfall + ratios",
+    fullSpan:{ annualGoal:1159, m:[799085,3991,2106,631,2956,1916,524,6946,4022] },
+    toDate:  { annualGoal:584,  m:[402500,2010,1061,318,1489,965,264,3499,2026] }
+  }
 };
 const actual = { grossSales:481, m:[339850,2151,919,235,1116,613,224,3330,1533] };
 const metricLabels = ["Total Website Users","Online Leads","Tours","Sales #","Leads","Tours","Sales #","Leads","Tours"];
@@ -452,8 +500,8 @@ const metricLabels = ["Total Website Users","Online Leads","Tours","Sales #","Le
 // ---- Division summary table ----
 // Actual figures are real per-division numbers from the live sheet.
 // Target figures are derived by applying each division's actual share of the
-// total to whichever Target's totals are selected — so the distribution
-// across divisions stays consistent while the bar being measured against moves.
+// total to whichever To-Date Target is selected — so the distribution across
+// divisions stays consistent while the bar being measured against moves.
 const divisions = [
   { name:"Esperanza Homes Laredo, LLC",        newWU:41631,  totalWU:50166,  leads:388, leadsPct:11.65, tours:224, toursPct:14.61, sales:80 },
   { name:"Esperanza Homes Edinburg, LLC",      newWU:36807,  totalWU:49936,  leads:480, leadsPct:14.41, tours:221, toursPct:14.42, sales:81 },
@@ -467,32 +515,32 @@ const divisions = [
 const divTotals = { newWU:328853, totalWU:339850, leads:3330, tours:1533, sales:481 };
 
 // ---- Conversion ratio table (Goals / Actual / PTG%) ----
-// Actual is fixed. Goals per target type are illustrative — Performa is the
+// Actual is fixed. Goals per target type are illustrative — Proforma is the
 // tightest (BP ÷ 0.95), Waterfall tracks closest to current Actual, Goal
 // (Quarterly) sits between BP and Actual as a recalibrated midpoint.
 const ratioRows = [
-  { label:"Total Traffic to Total Lead",   group:"total",  actual:1.0,  goals:{performa:0.95, businessPlan:0.9,  goal:0.95,  waterfall:0.97} },
-  { label:"Total Lead to Total Tour",      group:"total",  actual:46.0, goals:{performa:58.9, businessPlan:56.0, goal:51.0,  waterfall:49.0} },
-  { label:"Total Tour to Contract",        group:"total",  actual:31.4, goals:{performa:31.5, businessPlan:29.9, goal:30.65, waterfall:30.95} },
-  { label:"Total Lead to Total Sale",      group:"total",  actual:14.4, goals:{performa:17.6, businessPlan:16.7, goal:15.55, waterfall:15.09} },
-  { label:"Online Traffic to Online Lead", group:"online", actual:0.6,  goals:{performa:0.53, businessPlan:0.5,  goal:0.55,  waterfall:0.57} },
-  { label:"Online Lead to Online Tour",    group:"online", actual:42.7, goals:{performa:50.7, businessPlan:48.2, goal:45.45, waterfall:44.35} },
-  { label:"Online Tour to Online Sale",    group:"online", actual:25.6, goals:{performa:33.6, businessPlan:31.9, goal:28.75, waterfall:27.49} },
-  { label:"Online Sales Contribution",     group:"online", actual:48.9, goals:{performa:57.7, businessPlan:54.8, goal:51.85, waterfall:50.67} },
-  { label:"Onsite Lead to Onsite Tour",    group:"onsite", actual:55.0, goals:{performa:71.3, businessPlan:67.7, goal:61.35, waterfall:58.81} },
-  { label:"Onsite Tour to Onsite Sale",    group:"onsite", actual:36.5, goals:{performa:29.1, businessPlan:27.6, goal:32.05, waterfall:33.83} },
+  { label:"Total Traffic to Total Lead",   group:"total",  actual:1.0,  goals:{proforma:0.95, businessPlan:0.9,  goal:0.95,  waterfall:0.97} },
+  { label:"Total Lead to Total Tour",      group:"total",  actual:46.0, goals:{proforma:58.9, businessPlan:56.0, goal:51.0,  waterfall:49.0} },
+  { label:"Total Tour to Contract",        group:"total",  actual:31.4, goals:{proforma:31.5, businessPlan:29.9, goal:30.65, waterfall:30.95} },
+  { label:"Total Lead to Total Sale",      group:"total",  actual:14.4, goals:{proforma:17.6, businessPlan:16.7, goal:15.55, waterfall:15.09} },
+  { label:"Online Traffic to Online Lead", group:"online", actual:0.6,  goals:{proforma:0.53, businessPlan:0.5,  goal:0.55,  waterfall:0.57} },
+  { label:"Online Lead to Online Tour",    group:"online", actual:42.7, goals:{proforma:50.7, businessPlan:48.2, goal:45.45, waterfall:44.35} },
+  { label:"Online Tour to Online Sale",    group:"online", actual:25.6, goals:{proforma:33.6, businessPlan:31.9, goal:28.75, waterfall:27.49} },
+  { label:"Online Sales Contribution",     group:"online", actual:48.9, goals:{proforma:57.7, businessPlan:54.8, goal:51.85, waterfall:50.67} },
+  { label:"Onsite Lead to Onsite Tour",    group:"onsite", actual:55.0, goals:{proforma:71.3, businessPlan:67.7, goal:61.35, waterfall:58.81} },
+  { label:"Onsite Tour to Onsite Sale",    group:"onsite", actual:36.5, goals:{proforma:29.1, businessPlan:27.6, goal:32.05, waterfall:33.83} },
 ];
 
 // ---- Website Users monthly trend (thousands) ----
 const monthLabels = ["Jan","Feb","Mar","Apr","May","Jun","Jul"];
 const wu2026 = [41.8, 47.4, 51.2, 48.9, 54.9, 66.0, 45.4];
 const wu2025 = [50.8, 47.8, 55.3, 69.6, 70.0, 54.9, 45.4];
-// Rough seasonal share of the annual Website Users target consumed each month.
+// Rough seasonal share of the annual (Full Span) Website Users target consumed each month.
 const monthlyGoalShare = [0.062, 0.064, 0.066, 0.070, 0.075, 0.080, 0.083];
 
-let state = { row1:"businessPlan", row2:"goal" };
+let state = { target:"goal", referenceEnabled:false, reference:"businessPlan" };
 
-function fmt(n){ return n.toLocaleString("en-US"); }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
 
 function pctClass(p){
   if (p >= -2) return "good";
@@ -500,12 +548,18 @@ function pctClass(p){
   return "bad";
 }
 
-function renderTargetRow(container, key, role){
-  const t = targets[key];
+const spanDefinitions = {
+  fullSpan: "Full Span: from the beginning to the end of the selected time range (defaults to the full year).",
+  toDate:   "To-Date: from the beginning of the time range through today, or through the end of the range if it has already elapsed (defaults to today)."
+};
+
+function renderTargetRow(container, spanKey, targetKey, role){
+  const t = targets[targetKey][spanKey];
+  const meta = targets[targetKey];
   container.innerHTML = "";
   const label = document.createElement("div");
   label.className = "rowlabel";
-  label.innerHTML = `${t.label} <span class="role-badge">${role}</span><small>${t.sub}</small>`;
+  label.innerHTML = `${meta.label} <span class="role-badge" title="${spanDefinitions[spanKey]}">${role}</span><small>${meta.sub}</small>`;
   container.appendChild(label);
   t.m.forEach(v => {
     const c = document.createElement("div");
@@ -530,12 +584,14 @@ function renderActualRow(){
   });
 }
 
-function renderPtgRow(container, key){
-  const t = targets[key];
+function renderPtgRow(){
+  const container = document.getElementById("rowPtg");
+  const meta = targets[state.target];
+  const t = meta.toDate;
   container.innerHTML = "";
   const label = document.createElement("div");
   label.className = "rowlabel";
-  label.textContent = `PTG vs ${t.label}`;
+  label.textContent = `PTG vs To-Date: ${meta.label}`;
   container.appendChild(label);
   actual.m.forEach((av, i) => {
     const tv = t.m[i];
@@ -548,7 +604,7 @@ function renderPtgRow(container, key){
 }
 
 function renderDivisionTable(){
-  const t = targets[state.row2];
+  const t = targets[state.target].toDate;
   const shareLeads = divisions.map(d => d.leads / divTotals.leads);
   const shareTours = divisions.map(d => d.tours / divTotals.tours || 0);
   const shareSales = divisions.map(d => d.sales / divTotals.sales || 0);
@@ -560,7 +616,7 @@ function renderDivisionTable(){
   divisions.forEach((d, i) => {
     const targetLeads = shareLeads[i] * t.m[7];
     const targetTours = shareTours[i] * t.m[8];
-    const targetSales = shareSales[i] * t.goalYTD;
+    const targetSales = shareSales[i] * t.annualGoal;
     const ptgLeads = targetLeads ? (d.leads - targetLeads) / targetLeads * 100 : 0;
     const ptgTours = targetTours ? (d.tours - targetTours) / targetTours * 100 : 0;
     const ptgSales = targetSales ? (d.sales - targetSales) / targetSales * 100 : 0;
@@ -581,7 +637,7 @@ function renderDivisionTable(){
 
   const totalPtgLeads = (divTotals.leads - t.m[7]) / t.m[7] * 100;
   const totalPtgTours = (divTotals.tours - t.m[8]) / t.m[8] * 100;
-  const totalPtgSales = (divTotals.sales - t.goalYTD) / t.goalYTD * 100;
+  const totalPtgSales = (divTotals.sales - t.annualGoal) / t.annualGoal * 100;
   html += `<tr class="totals">
     <td>Totals</td>
     <td>${divTotals.newWU.toLocaleString()}</td>
@@ -600,7 +656,7 @@ function renderDivisionTable(){
 }
 
 function renderRatioTable(){
-  const key = state.row2;
+  const key = state.target;
   let html = `<tr><th>Ratio</th><th>Goal</th><th>Actual</th><th>PTG %</th></tr>`;
   ratioRows.forEach(r => {
     const goal = r.goals[key];
@@ -616,7 +672,7 @@ function renderRatioTable(){
 }
 
 function renderBars(){
-  const key = state.row2;
+  const key = state.target;
   const groups = { total:"barsTotal", online:"barsOnline", onsite:"barsOnsite" };
   const maxAbs = Math.max(...ratioRows.map(r => Math.abs(r.actual - r.goals[key]))) || 1;
 
@@ -642,7 +698,7 @@ function renderBars(){
 }
 
 function renderLineChart(){
-  const t = targets[state.row2];
+  const t = targets[state.target].fullSpan;
   const goalLine = monthlyGoalShare.map(s => (t.m[0] * s) / 1000); // thousands
 
   const w = 900, h = 260, padL = 40, padR = 20, padT = 16, padB = 30;
@@ -662,7 +718,7 @@ function renderLineChart(){
     <path d="${areaFor(wu2026)}" fill="var(--teal)" opacity="0.12"/>
     <path d="${pathFor(wu2025)}" fill="none" stroke="#B9C4C7" stroke-width="2" stroke-dasharray="5,4"/>
     <path d="${pathFor(wu2026)}" fill="none" stroke="var(--teal)" stroke-width="2.5"/>
-    <path d="${pathFor(goalLine)}" fill="none" stroke="var(--row2)" stroke-width="2" stroke-dasharray="2,3"/>
+    <path d="${pathFor(goalLine)}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="2,3" opacity="0.6"/>
     ${wu2026.map((v,i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--teal)"/>`).join("")}
     ${axisLabels}
   </svg>`;
@@ -670,50 +726,67 @@ function renderLineChart(){
 }
 
 function renderKpis(){
-  const t = targets[state.row2]; // Row 2 is the operative Target, paired with Actual
-  document.getElementById("kpiAnnualGoal").textContent = fmt(t.annualGoal);
-  document.getElementById("kpiGoalYTD").textContent = fmt(t.goalYTD);
-  document.getElementById("kpiAnnualGoalTag").textContent = `Target: ${t.label}`;
-  document.getElementById("kpiGoalYTDTag").textContent = `Target: ${t.label}`;
+  const meta = targets[state.target];
+  const fs = meta.fullSpan;
+  const td = meta.toDate;
 
-  const variance = actual.grossSales - t.goalYTD;
-  const pct = (variance / t.goalYTD * 100);
+  document.getElementById("kpiFullSpanSales").textContent = fmt(fs.annualGoal);
+  document.getElementById("kpiFullSpanSalesTag").textContent = `Full Span: ${meta.label}`;
+  document.getElementById("kpiToDateSales").textContent = fmt(td.annualGoal);
+  document.getElementById("kpiToDateSalesTag").textContent = `To-Date: ${meta.label}`;
+
+  const variance = actual.grossSales - td.annualGoal;
+  const pct = (variance / td.annualGoal * 100);
   document.getElementById("kpiVariance").textContent = (variance>=0?"+":"") + fmt(variance);
   document.getElementById("kpiPercent").textContent = (pct>=0?"+":"") + pct.toFixed(2) + "%";
-  document.getElementById("kpiVarianceCard").querySelector(".tag").textContent = `Actual vs ${t.label}`;
-  document.getElementById("kpiPercent").parentElement.querySelector(".tag").textContent = `Actual vs ${t.label}`;
+  document.getElementById("kpiVarianceCard").querySelector(".tag").textContent = `Actual vs To-Date: ${meta.label}`;
+  document.getElementById("kpiPercent").parentElement.querySelector(".tag").textContent = `Actual vs To-Date: ${meta.label}`;
 
-  const varianceCard = document.getElementById("kpiVarianceCard");
-  varianceCard.classList.toggle("good", variance >= 0);
+  document.getElementById("kpiVarianceCard").classList.toggle("good", variance >= 0);
 
-  document.getElementById("row1Sublabel").textContent = targets[state.row1].sub;
-  document.getElementById("row2Sublabel").textContent = t.sub;
+  document.getElementById("targetSublabel").textContent = meta.sub;
+  document.getElementById("referenceSublabel").textContent = targets[state.reference].sub;
 }
 
 function renderAll(){
-  renderTargetRow(document.getElementById("rowTarget1"), state.row1, "Reference");
-  renderTargetRow(document.getElementById("rowTarget2"), state.row2, "Target");
+  if (state.referenceEnabled){
+    renderTargetRow(document.getElementById("rowReference"), "toDate", state.reference, "Reference TO-DATE");
+  }
+  renderTargetRow(document.getElementById("rowFullSpan"), "fullSpan", state.target, "Full Span");
+  renderTargetRow(document.getElementById("rowToDate"), "toDate", state.target, "To-Date");
   renderActualRow();
-  renderPtgRow(document.getElementById("rowPtg2"), state.row2);
+  renderPtgRow();
   renderKpis();
   renderDivisionTable();
   renderRatioTable();
   renderBars();
   renderLineChart();
 
-  const label = targets[state.row2].label;
+  const label = targets[state.target].label;
   ["targetNameTag1","targetNameTag2","targetNameTag3","targetNameTag4"].forEach(id => {
     document.getElementById(id).textContent = label;
   });
 }
 
+function setReferenceVisible(visible){
+  state.referenceEnabled = visible;
+  document.getElementById("referenceSelectorRow").hidden = !visible;
+  document.getElementById("rowReference").hidden = !visible;
+  document.getElementById("refToggleBtn").textContent = visible ? "− Remove Reference" : "+ Add Reference";
+}
+
+document.getElementById("refToggleBtn").addEventListener("click", () => {
+  setReferenceVisible(!state.referenceEnabled);
+  renderAll();
+});
+
 document.querySelectorAll(".segmented").forEach(group => {
-  const rowNum = group.dataset.row;
+  const rowKey = group.dataset.row; // "reference" | "fullSpan" | "toDate"
   group.querySelectorAll("button").forEach(btn => {
     btn.addEventListener("click", () => {
       group.querySelectorAll("button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      state["row" + rowNum] = btn.dataset.target;
+      state[rowKey] = btn.dataset.target;
       renderAll();
     });
   });
